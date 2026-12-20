@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="referrer" content="no-referrer">
+  <title>Fjord Fury · Driver access</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style id="gate-styles">
+    * { box-sizing: border-box }
+    body { margin:0; color:#fff9ed; background:#090d12; color-scheme:dark; font:500 16px/1.4 Arial,sans-serif }
+    #gate { min-height:100dvh; display:grid; place-items:center; padding:3rem max(6vw,20px); position:relative; isolation:isolate; overflow:hidden;
+      background:radial-gradient(ellipse at 78% 16%, #37364150, transparent 55%),linear-gradient(120deg,#080b11,#1b222a) }
+    #gate::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.65;
+      background:linear-gradient(107deg,transparent 0 12%,#ffffff08 12% 12.5%,transparent 12.5% 14%,#ffffff06 14% 19%,transparent 19% 77%,#f34c1830 77% 78%,transparent 78% 79%,#f34c1828 79% 82%,transparent 82%),
+      repeating-linear-gradient(0deg,transparent 0 3px,#0c101633 3px 4px) }
+    #entry { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:clamp(50px,8vw,130px); width:min(980px,100%) }
+    #entry header { transform:rotate(-2deg) }
+    #entry img { display:block;width:100%;filter:drop-shadow(0 12px 8px #0004) }
+    #entry p { text-transform:uppercase;letter-spacing:.28em;font-weight:900;font-size:clamp(10px,1.24vw,16px);margin:16px 0;text-align:center }
+    form { width:100%; padding:clamp(22px,2.6vw,40px);background:#10151def;border-top:4px solid #ff5721;box-shadow:0 16px 60px #0005 }
+    h1 { margin:0 0 1.45rem; font-size:clamp(26px,3vw,38px);font-weight:1000;font-style:italic;letter-spacing:-.05em;text-transform:uppercase }
+    label { display:block; font-size:.72rem;font-weight:bold;letter-spacing:.14em; text-transform:uppercase; margin:1rem 0 .4rem; color:#cbd3de }
+    input,button { font:inherit;width:100%;color:inherit;min-height:48px;border:1px solid #50545b;border-radius:3px;padding:.8rem .94rem;background:#080b10 }
+    input:focus-visible,button:focus-visible { outline: 3px solid #ffbc7a;outline-offset:2px }
+    button { background:#ff5c22;color:#120f0e;border:none;font-weight:1000;text-transform:uppercase;margin-top:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between }
+    button:hover { background:#ff7846 }
+    button:disabled { opacity:.7;cursor:progress }
+    output { display:block;min-height:1.2rem;margin-top:1rem;font-size:.83rem;line-height:1.45;color:#c2cbd4 }
+    output.error { color:#ff9e76 }
+    footer { position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:1rem;font-size:11px;color:#a7b1be }
+    a { color:inherit }
+    @media(max-width:740px) { #entry{grid-template-columns:1fr;max-width:390px;gap:1.3rem} #entry header{width:min(245px,69%);margin:auto} #entry p{font-size:10px;margin:8px 0} h1{font-size:25px;margin-bottom:.7rem} #gate{padding-top:22px} }
+    @media(max-height:510px) and (min-width:520px) { #entry{grid-template-columns:.85fr 1.15fr;max-width:710px;gap:40px} #entry header{width:100%} #entry p{font-size:9px;letter-spacing:.2em} #gate{padding:10px 5vw 34px} form{padding:13px 22px} input,button{min-height:34px;padding:7px 12px} label{margin:.36rem 0} button,output{margin-top:10px} h1{font-size:20px;margin:0} }
+  </style>
+</head>
+<body>
+  <main id="gate">
+    <div id="entry">
+      <header>
+        <img src="./wordmark.svg" alt="Fjord Fury">
+        <p>Destruction derby</p>
+      </header>
+      <form id="entry-form" method="post">
+        <h1>Driver sign-in</h1>
+        <label for="user">Username</label>
+        <input id="user" required autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="pass">Password</label>
+        <input id="pass" type="password" required autocomplete="current-password">
+        <button type="submit">Enter garage <span aria-hidden="true">▶</span></button>
+        <output role="status">Use the shared driver credentials.</output>
+        <noscript>Enable JavaScript to load the player.</noscript>
+      </form>
+    </div>
+    <footer><span>Unity Web · 16 cars</span><a href="./notices.txt">Credits &amp; licenses</a></footer>
+  </main>
+  <script type="module">async function e(e,t,n){if(!e||!t)throw Error(`Both driver credentials are required.`);let r=new TextEncoder().encode(JSON.stringify([e,t])),i=await crypto.subtle.importKey(`raw`,r,`PBKDF2`,!1,[`deriveKey`]);return crypto.subtle.deriveKey({name:`PBKDF2`,hash:`SHA-256`,iterations:6e5,salt:n},i,{name:`AES-GCM`,length:256},!1,[`encrypt`,`decrypt`])}async function t(t,n,r){let i=new Uint8Array(r,0,16),a=new Uint8Array(r,16,12),o=new Uint8Array(r,28),s=await e(t,n,i);return crypto.subtle.decrypt({name:`AES-GCM`,iv:a},s,o)}var n=document.querySelector(`#entry-form`),r=document.querySelector(`#user`),i=document.querySelector(`#pass`),a=n.querySelector(`button`),o=n.querySelector(`output`),s;async function c(e){let t=new Blob([e]).stream().pipeThrough(new DecompressionStream(`gzip`)),n=await new Response(t).arrayBuffer(),r=new DataView(n),i=0;function a(){let e=r.getUint32(i,!0);i+=4;let t=new Uint8Array(n,i,e);return i+=e,t}let o=JSON.parse(new TextDecoder().decode(a())),s=(e,t)=>URL.createObjectURL(new Blob([e],{type:t})),c=s(a(),`text/javascript`),l=s(a(),`text/javascript`),u=s(a(),`application/wasm`),d=s(a(),`application/octet-stream`),f=s(o.entry,`text/javascript`),p=document.createElement(`style`);p.textContent=o.css,document.getElementById(`gate-styles`).replaceWith(p),document.title=`Fjord Fury · Destruction Derby`,document.body.dataset.screen=`loading`,document.body.innerHTML=o.body;let m=document.getElementById(`loading-label`);try{await new Promise((e,t)=>{let n=document.createElement(`script`);n.src=c,n.onload=()=>e(),n.onerror=()=>t(Error(`Unity loader failed.`)),document.head.append(n)});let e=document.querySelector(`#scene`);window.fjordPlayer=await window.createUnityInstance(e,{dataUrl:d,frameworkUrl:l,codeUrl:u,companyName:`Fjord Fury`,productName:`Fjord Fury`,productVersion:`1`,devicePixelRatio:Math.min(devicePixelRatio,1.5)},e=>{m.textContent=`Preparing the arena · ${Math.round(e*100)}%`}),await import(f)}finally{for(let e of[c,l,u,d,f])URL.revokeObjectURL(e)}}n.onsubmit=async e=>{if(e.preventDefault(),!a.disabled){if(o.className=``,!crypto.subtle||!window.DecompressionStream)o.value=`Open the HTTPS link in a current browser to play.`;else{a.disabled=!0,o.value=`Loading the protected game…`;try{if(!s){let e=await fetch(`./arena.bin`);if(!e.ok)throw Error(`Game download failed (${e.status}).`);s=await e.arrayBuffer()}o.value=`Checking credentials…`;let e=await t(r.value,i.value,s);s=void 0,n.reset(),await c(e)}catch(e){if(!n.isConnected){console.error(`Web player failed to initialize`,e),document.getElementById(`loading-label`).textContent=`The game could not start. Enable WebGL 2 and refresh to retry.`;return}o.className=`error`;let t=e instanceof DOMException&&e.name===`OperationError`;o.value=t?`Incorrect username or password.`:`Download failed. Check the connection and try again.`,t||(console.error(`Unable to load the protected game`,e),s=void 0),i.value=``,i.focus(),a.disabled=!1}}}};</script>
+</body>
+</html>

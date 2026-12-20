@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 498 238" fill-rule="evenodd">
+  <defs>
+    <pattern id="flecks" width="137" height="87" patternUnits="userSpaceOnUse">
+      <path fill="#fff" d="M0 0H137V87H0Z"/>
+      <path d="M6 31l15-1-2 1-13 1zm44 12 2-1 4 2h-5zm54-34 20-2-12 2zm-22 8 6-1-3 2zm31 49 3-2 8 1-4 2zm-90 9 23-3-18 3zm44-16 5-3-2 3zM6 8l5-1v2zm90 74 4-2-1 3z"/>
+      <g opacity=".6">
+        <path d="m78 38 35-4-4 1-30 4zM0 61l32-1-27 2zm14-33 19-1-3 1-12 1zm73 35h4v1h-4zm-31-50 4-1-2 2zm-11 7h2v2h-2zm84 4-7-2 6-1zm-86 60 19-2-8 2zm-22-31 15-4-7 3z"/>
+      </g>
+    </pattern>
+    <mask id="wear">
+      <path fill="url(#flecks)" d="M-10 0H510V240H-10Z"/>
+      <path d="M-5 92l101-9-76 10zm31-69 75-3-64 4zm213 167 117-9-56 6zm-227 26 83-7-69 8zm329-151 121-16-58 11zM91 146l86-11-84 8z"/>
+    </mask>
+  </defs>
+  <g mask="url(#wear)">
+    <g transform="translate(51 2) skewX(-12)" fill="#faf7ec">
+      <path d="M0 0H77V24H29V43H69V66H29V106H0Z"/>
+      <path d="M86 0H159V89L142 106H87L72 91V63H101V81H129V24H86Z"/>
+      <path d="M186 0H241L258 17V89L241 106H186L169 89V17ZM199 24V82H228V24Z"/>
+      <path d="M268 0H339L355 16V54L340 68L358 106H325L309 71H298V106H268ZM298 23V48H325V23Z"/>
+      <path d="M366 0H428L445 17V89L428 106H366ZM396 24V82H415V24Z"/>
+    </g>
+    <g transform="translate(26 115) skewX(-12)" fill="#ff511c">
+      <path d="M0 0H97V28H38V49H87V76H38V120H0Z"/>
+      <path d="M107 0H145V91H176V0H213V101L193 120H127L107 101Z"/>
+      <path d="M225 0H309L329 19V61L311 78L332 120H292L275 81H262V120H225ZM262 27V54H292V27Z"/>
+      <path d="M331 0H373L393 45L413 0H455L411 76V120H374V76Z"/>
+    </g>
+  </g>
+</svg>
