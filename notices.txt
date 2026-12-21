@@ -1,9 +1,58 @@
-Fjord Fury | Unity Web
+Fjord Fury | Porsgrunn
 
+Circuit roads and asphalt
+Contains data under the Norwegian licence for Open Government data (NLOD)
+distributed by Statens vegvesen.
+Inneholder data under norsk lisens for offentlige data (NLOD)
+tilgjengeliggjort av Statens vegvesen.
+
+Norwegian National Road Database (NVDB), Porsgrunn, municipality 4001.
+Road centrelines have been selected, joined at shared nodes and projected
+to local horizontal metres. Heights are flattened and racing surfaces are
+widened. The circuits are game scenery, not routes for navigation.
+https://www.nvdb.no/for-utviklere/nvdb-api-les/
+https://data.norge.no/nlod/no/1.0/
+
+Vegbilder, Porsgrunnsbrua, 19 August 2026, FV356 S1D1 M1962 F1.
+Road-only crop, perspective and lighting corrections, detail and edge
+blending. Modified for use as a seamless asphalt texture. NLOD 2.0.
+https://data.norge.no/en/datasets/c11c1988-bbbc-3a8d-94b9-455b2c61bfdb/road-images
+https://vegbilder.atlas.vegvesen.no/?year=2026&view=image&lat=59.13985879&lng=9.64163978&zoom=16&imageId=Vegbilder_2026.2026-08-19T11.30.20_FV00356_S1D1_m01962_Planar_1
+https://data.norge.no/nlod/en/2.0
+
+Poly Haven, colour-adjusted diffuse photographs, CC0 1.0.
+Red Brick 03 by Rob Tuytel: https://polyhaven.com/a/red_brick_03
+Grass Ground by Charlotte Baglioni: https://polyhaven.com/a/grass_ground
+Sky photographs cropped to their upper hemispheres and aligned to the sun:
+Kloofendal 38d Partly Cloudy (Pure Sky) by Greg Zaal and Jarod Guest:
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+Industrial Sunset 02 (Pure Sky) by Jarod Guest and Sergej Majboroda:
+https://polyhaven.com/a/industrial_sunset_02_puresky
+The original tree and hedge arrangements use colour and opacity cutouts:
+Fir Tree 01 by Rob Tuytel and Rico Cilliers: https://polyhaven.com/a/fir_tree_01
+Tree Small 02 and Shrub 02 by Rico Cilliers:
+https://polyhaven.com/a/tree_small_02
+https://polyhaven.com/a/shrub_02
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Building footprints and circuit map
+© OpenStreetMap contributors. Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+The building layer was extracted from OpenStreetMap via Overpass,
+selected near race streets, projected to local centimetres and
+triangulated. Its reuse under ODbL is unrestricted by the game's
+sign-in. Get the whole machine-readable layer free from Circuit Racing
+via "OSM data" or beside the Windows player as PorsgrunnBuildings.json.
+Elevations, inferred heights and facade designs are illustrative.
+Street View is a visual reference only. No panoramas are distributed.
+
+Arena references
 Map data (adapted): © OpenStreetMap contributors, ODbL 1.0.
 https://www.openstreetmap.org/copyright
 Bridge reference: © Kartverket, CC BY 4.0.
 https://www.kartverket.no/en/api-and-data/terms-of-use
+https://creativecommons.org/licenses/by/4.0/
 
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) Archivo-Italic[wdth,wght].ttf: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
