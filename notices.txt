@@ -23,6 +23,12 @@ https://data.norge.no/nlod/en/2.0
 Poly Haven, colour-adjusted diffuse photographs, CC0 1.0.
 Red Brick 03 by Rob Tuytel: https://polyhaven.com/a/red_brick_03
 Grass Ground by Charlotte Baglioni: https://polyhaven.com/a/grass_ground
+White Planks Clean and Grey Roof Tiles 02 by Rob Tuytel:
+https://polyhaven.com/a/white_planks_clean
+https://polyhaven.com/a/grey_roof_tiles_02
+Painted Plaster Wall by Amal Kumar: https://polyhaven.com/a/painted_plaster_wall
+Concrete Pavement 03 by Charlotte Baglioni: https://polyhaven.com/a/concrete_pavement_03
+Downsampled and colour adjusted; plank grain rotated for horizontal boards.
 Sky photographs cropped to their upper hemispheres and aligned to the sun:
 Kloofendal 38d Partly Cloudy (Pure Sky) by Greg Zaal and Jarod Guest:
 https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
@@ -41,7 +47,9 @@ https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 The building layer was extracted from OpenStreetMap via Overpass,
 selected near race streets, projected to local centimetres and
-triangulated. Its reuse under ODbL is unrestricted by the game's
+triangulated. The survey rings are preserved; the optional event shape
+trims only wall sections inside the race clearance. Reuse under ODbL
+is unrestricted by the game's
 sign-in. Get the whole machine-readable layer free from Circuit Racing
 via "OSM data" or beside the Windows player as PorsgrunnBuildings.json.
 Elevations, inferred heights and facade designs are illustrative.
